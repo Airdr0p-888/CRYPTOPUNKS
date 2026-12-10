@@ -39,13 +39,13 @@ async function quote(exactBuy=false){
  el('quoteDetails').open=true;
  if(!ready||!opened)throw Error('请先加载已成功开池的 CRYPTOPUNKS 测试网合约。');
  const r=new E.Contract(ROUTER,[...dexAbi,'function getAmountsIn(uint256,address[]) view returns(uint256[])'],rpc),buy=el('quoteSide').value==='buy';let amount;
- if(exactBuy){const gross=(E.parseEther('50000')*100n+97n)/98n;const a=await r.getAmountsIn(gross,[WBNB,token.target]);amount=a[0];el('quoteAmount').value=E.formatEther(amount);el('parityQuote').textContent=fmt(amount,8)+' BNB';}else{const raw=el('quoteAmount').value.trim();if(!/^\d+(\.\d{1,18})?$/.test(raw))throw Error('请输入有效的正数金额（最多 18 位小数）。');amount=E.parseEther(raw)}
+ if(exactBuy){const gross=(E.parseEther('50')*100n+97n)/98n;const a=await r.getAmountsIn(gross,[WBNB,token.target]);amount=a[0];el('quoteAmount').value=E.formatEther(amount);el('parityQuote').textContent=fmt(amount,8)+' BNB';}else{const raw=el('quoteAmount').value.trim();if(!/^\d+(\.\d{1,18})?$/.test(raw))throw Error('请输入有效的正数金额（最多 18 位小数）。');amount=E.parseEther(raw)}
  if(amount<=0n)throw Error('报价金额必须大于零。');const a=await r.getAmountsOut(buy?amount:amount*98n/100n,buy?[WBNB,token.target]:[token.target,WBNB]);const net=buy?a[1]*98n/100n:a[1];el('quoteResult').textContent=fmt(net,buy?3:8)+(buy?' CRYPTOPUNKS':' BNB');el('quoteTimestamp').textContent='查询时间 '+new Date().toLocaleTimeString('zh-CN')+' · 估算含税，不含 Gas';
  const url=new URL('https://pancakeswap.finance/swap');url.searchParams.set('chain','bscTestnet');url.searchParams.set('inputCurrency',buy?'BNB':token.target);url.searchParams.set('outputCurrency',buy?token.target:'BNB');url.searchParams.set('exactAmount',E.formatEther(amount));url.searchParams.set('exactField','input');el('openDex').href=url.href;
 }
 function resetQuote(){el('quoteResult').textContent='—';el('quoteTimestamp').textContent='金额已更新，请重新获取报价。';el('quoteAmountLabel').textContent=el('quoteSide').value==='buy'?'支付 BNB':'支付 CRYPTOPUNKS'}
 el('quoteButton').onclick=()=>run(()=>quote());el('quoteSide').onchange=resetQuote;el('quoteAmount').oninput=resetQuote;
-el('quoteBuy50k').onclick=()=>run(async()=>{el('quoteSide').value='buy';resetQuote();await quote(true)});el('quoteSell25k').onclick=()=>run(async()=>{el('quoteSide').value='sell';el('quoteAmount').value='25000';resetQuote();await quote()});
+el('quoteBuy50k').onclick=()=>run(async()=>{el('quoteSide').value='buy';resetQuote();await quote(true)});el('quoteSell25k').onclick=()=>run(async()=>{el('quoteSide').value='sell';el('quoteAmount').value='25';resetQuote();await quote()});
 for(const id of ['filter','sort','pageSize'])el(id).onchange=()=>{page=1;run(renderGallery)};
 el('search').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{page=1;renderGallery().catch(e=>toast(errorText(e)))},180)};
 el('randomize').onclick=()=>{marketSeed=(Math.random()*4294967296)>>>0;el('sort').value='random';page=1;run(renderGallery)};
