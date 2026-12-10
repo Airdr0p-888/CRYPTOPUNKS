@@ -1,0 +1,282 @@
+/* ==========================================================================
+   CRYPTOPUNKS EDITION — LAYOUT V2  (视觉改版皮肤层)
+   --------------------------------------------------------------------------
+   原则：只改布局 / 尺寸 / 配色 / 装饰。
+   不触碰任何 id、data-* 功能属性、<script> 引用、DOM 结构。
+   功能 100% 不变。加载顺序：放在所有主题 CSS 之后。
+   ========================================================================== */
+
+:root{
+  --v2-pink:#ff2d78;
+  --v2-cyan:#00e5ff;
+  --v2-bg:#0b0e13;
+  --v2-panel:#121821;
+  --v2-panel2:#0f141c;
+  --v2-line:#242c3a;
+  --v2-muted:#8b949e;
+  --v2-ink:#e9f0f7;
+}
+
+/* ---------- 全局：深色画布 + 细网格纹理 + 顶部霓虹光晕 ---------- */
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 480px at 82% -6%, rgba(0,229,255,.10), transparent 60%),
+    radial-gradient(760px 420px at 8% 2%, rgba(255,45,120,.10), transparent 60%),
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+    var(--v2-bg) !important;
+  background-size:auto,auto,42px 42px,42px 42px,auto !important;
+  color:var(--v2-ink);
+}
+.wrapper{width:min(1320px,calc(100% - 64px))}
+
+/* ---------- 顶部网络条：更克制的霓虹描边 ---------- */
+.network-strip{
+  background:#070a0e !important;
+  color:var(--v2-cyan) !important;
+  border-bottom:1px solid rgba(0,229,255,.22);
+  letter-spacing:1.4px;
+}
+
+/* ---------- 头部：加厚分隔 + 徽标放大 ---------- */
+.qb-header{
+  padding-block:22px !important;
+  border-bottom:1px solid var(--v2-line) !important;
+  position:relative;
+}
+.qb-header::after{
+  content:"";position:absolute;left:0;bottom:-1px;width:120px;height:2px;
+  background:linear-gradient(90deg,var(--v2-pink),var(--v2-cyan));
+}
+#brandImage{filter:drop-shadow(0 0 14px rgba(0,229,255,.35))}
+.qb-header nav a{transition:color .2s}
+.qb-header nav a:hover{color:var(--v2-cyan)}
+
+/* ---------- HERO：重构为全宽杂志封面 ---------- */
+.hero-editorial{
+  grid-template-columns:1.05fr .95fr !important;
+  gap:48px !important;
+  min-height:660px !important;
+  padding-block:70px 86px !important;
+  position:relative;
+}
+/* 巨型背景水印编号 */
+.hero-editorial::before{
+  content:"01";
+  position:absolute;left:-6px;top:26px;z-index:0;
+  font:900 240px/1 "Courier New",monospace;
+  color:rgba(255,255,255,.028);
+  letter-spacing:-18px;pointer-events:none;
+}
+.hero-copy{z-index:2}
+.hero-copy .eyebrow{color:var(--v2-cyan) !important;letter-spacing:2px}
+.hero-copy .mini-line{background:var(--v2-cyan) !important;box-shadow:0 0 10px var(--v2-cyan)}
+.hero-copy h1{
+  font-size:clamp(46px,6.6vw,104px) !important;
+  line-height:.94 !important;
+  letter-spacing:-4px !important;
+  text-shadow:0 6px 40px rgba(0,0,0,.6);
+}
+.hero-copy h1 span{
+  color:var(--v2-pink) !important;
+  position:relative;
+  text-shadow:0 0 32px rgba(255,45,120,.42);
+}
+.hero-description{font-size:17px !important;line-height:1.95 !important;color:#b9c4d0 !important}
+.hero-actions{gap:14px !important;margin-top:6px}
+.hero-actions .btn-large{
+  min-height:58px !important;padding-inline:30px !important;
+  box-shadow:0 10px 30px rgba(255,45,120,.22);
+  transition:transform .2s,box-shadow .2s;
+}
+.hero-actions .btn-large:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(255,45,120,.4)}
+.hero-actions .btn-outline{border-color:var(--v2-cyan) !important;color:var(--v2-cyan) !important}
+.hero-proof{
+  margin-top:40px !important;padding:18px 20px;
+  background:linear-gradient(100deg,rgba(0,229,255,.06),transparent);
+  border-left:3px solid var(--v2-cyan);border-radius:0 10px 10px 0;
+}
+.avatar-stack .portrait{border-color:var(--v2-panel) !important}
+
+/* 卡片舞台：加大、加光晕、卡片铺开更明显 */
+.hero-composition{height:560px !important}
+.hero-composition .orbit{border-color:rgba(0,229,255,.14) !important}
+.hero-composition .orbit-two{border-color:rgba(255,45,120,.14) !important}
+.hero-card{
+  border-color:rgba(255,255,255,.16) !important;
+  box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 0 1px rgba(0,229,255,.08) !important;
+  background:linear-gradient(160deg,#141b25,#0c1118) !important;
+}
+.card-front{top:70px !important;width:66% !important;left:10% !important;transform:rotate(-5deg) !important}
+.card-front:hover{transform:rotate(-2deg) translateY(-6px) !important}
+.card-back{top:48px !important;width:46% !important;left:-2% !important;transform:rotate(-20deg) !important}
+.card-right{top:150px !important;width:50% !important;right:-2% !important;transform:rotate(11deg) !important}
+.hero-card .portrait{border-color:rgba(255,255,255,.14) !important}
+.hero-card-caption strong{font-size:18px !important}
+.edition-sticker{
+  background:var(--v2-pink) !important;color:#fff !important;
+  border-color:#fff3 !important;
+  box-shadow:0 0 0 6px rgba(255,45,120,.14),0 14px 30px rgba(0,0,0,.5);
+  transform:rotate(10deg);
+}
+.floating-star{color:var(--v2-pink) !important;text-shadow:0 0 24px rgba(255,45,120,.5)}
+.hero-art-note{color:var(--v2-muted) !important}
+.hero-art-note .note-line{background:var(--v2-pink) !important}
+
+/* ---------- 跑马灯色带：更厚更醒目 ---------- */
+.club-ribbon{
+  background:linear-gradient(90deg,var(--v2-pink),#ff5c9d,var(--v2-pink)) !important;
+  border-block:1px solid #ffffff2e !important;
+  transform:rotate(-1.4deg) !important;
+  box-shadow:0 12px 40px rgba(255,45,120,.24);
+}
+.club-ribbon>div{padding-block:22px !important;font-size:21px !important;letter-spacing:.4px !important}
+
+/* ---------- STATS：4 张霓虹数据卡 ---------- */
+.stats-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4,1fr) !important;
+  gap:16px !important;
+  border:0 !important;
+  padding-block:38px !important;
+  margin-block:52px 0 !important;
+}
+.stats-grid>div{
+  background:linear-gradient(150deg,var(--v2-panel),var(--v2-panel2)) !important;
+  border:1px solid var(--v2-line) !important;
+  border-top:3px solid var(--v2-cyan) !important;
+  border-radius:12px !important;
+  padding:22px 20px !important;
+  text-align:left !important;
+  position:relative;overflow:hidden;
+  transition:transform .22s,border-color .22s;
+}
+.stats-grid>div:nth-child(1){border-top-color:var(--v2-pink) !important}
+.stats-grid>div:nth-child(3){border-top-color:var(--v2-pink) !important}
+.stats-grid>div:hover{transform:translateY(-5px)}
+.stats-grid span{color:var(--v2-cyan) !important;font-size:10px !important;letter-spacing:1.5px !important}
+.stats-grid strong{font-size:38px !important;letter-spacing:-2px !important;margin:14px 0 8px !important}
+.stats-grid small{color:var(--v2-muted) !important;font-size:12px !important;line-height:1.5}
+
+/* ---------- 区块标题：编号 + 竖色条 ---------- */
+.qb-section{padding-block:84px !important;position:relative}
+.qb-section .section-heading{margin-bottom:44px !important;position:relative;padding-left:22px}
+.qb-section .section-heading::before{
+  content:"";position:absolute;left:0;top:2px;bottom:2px;width:4px;
+  background:linear-gradient(180deg,var(--v2-pink),var(--v2-cyan));
+  border-radius:4px;
+}
+.qb-section .section-heading .eyebrow{color:var(--v2-cyan) !important;letter-spacing:2px !important}
+.qb-section .section-heading h2{font-size:clamp(30px,4vw,56px) !important;letter-spacing:-2px !important}
+
+/* ---------- 铸造区：深色霓虹终端面板 ---------- */
+.mint-section{gap:48px !important;align-items:center}
+.launch-panel{
+  background:linear-gradient(155deg,#131a24,#0b1017) !important;
+  color:var(--v2-ink) !important;
+  border:1px solid var(--v2-line) !important;
+  border-top:3px solid var(--v2-pink) !important;
+  border-radius:14px !important;
+  box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,45,120,.08) !important;
+  padding:32px !important;
+}
+.launch-panel .pill{border-color:var(--v2-pink) !important;color:var(--v2-pink) !important}
+/* 面板内文字从"浅底深字"改为"深底浅字"，保证对比度 */
+.launch-panel .wallet-mint-note{color:#c3ced9 !important}
+.launch-panel .quota-labels,.launch-panel .quota-labels b{color:#c3ced9 !important}
+.launch-panel .tier-quota-grid{color:#aab6c2 !important}
+.launch-panel .tier-quota-grid b{color:var(--v2-cyan) !important}
+.launch-panel .mint-controls label{color:#c3ced9 !important}
+.launch-panel .mint-controls input{background:#0b1017 !important;color:var(--v2-ink) !important;border-color:var(--v2-line) !important}
+.launch-panel .fine{color:var(--v2-muted) !important}
+.launch-panel #countdown{color:#c3ced9 !important}
+.mint-interactive>.fine,.mint-interactive .fine{color:var(--v2-muted) !important}
+.mint-editorial h2{font-size:clamp(30px,4vw,54px) !important;letter-spacing:-2px !important}
+
+/* ---------- 进度面板 / 生命周期：卡片化 ---------- */
+.progress-panel{
+  background:linear-gradient(150deg,var(--v2-panel),var(--v2-panel2)) !important;
+  border:1px solid var(--v2-line) !important;border-radius:14px !important;
+  box-shadow:0 16px 46px rgba(0,0,0,.4);
+}
+.lifecycle>div{
+  background:linear-gradient(160deg,rgba(255,255,255,.03),transparent);
+  border:1px solid var(--v2-line) !important;border-top:2px solid var(--v2-cyan) !important;
+  border-radius:10px !important;padding:18px !important;
+}
+.progress-bar,.progress-track [id]{accent-color:var(--v2-pink)}
+
+/* ---------- 终端/机制区：统一深色卡 ---------- */
+.terminal-readout,.terminal-control,.surface{
+  background:var(--v2-panel2) !important;
+  border:1px solid var(--v2-line) !important;
+  border-radius:10px !important;
+}
+.mechanism-kicker{color:var(--v2-pink) !important;letter-spacing:2px}
+
+/* ---------- 图鉴：深色卡 + 霓虹 hover ---------- */
+.market-grid.ape-gallery{grid-template-columns:repeat(8,minmax(0,1fr)) !important;gap:14px !important}
+.market-grid .ape-card{
+  background:linear-gradient(160deg,#141b25,#0d1219) !important;
+  border:1px solid var(--v2-line) !important;
+  border-radius:10px !important;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.market-grid .ape-card:hover{
+  transform:translateY(-6px) !important;
+  border-color:var(--v2-cyan) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(0,229,255,.35),0 0 24px rgba(0,229,255,.18) !important;
+}
+.market-grid .ape-card .portrait{border-color:rgba(255,255,255,.12) !important}
+.market-grid .caption{color:var(--v2-ink) !important}
+.market-grid small{color:var(--v2-muted) !important}
+.ape-gallery:not(.market-grid) .ape-card{
+  background:linear-gradient(160deg,#141b25,#0d1219) !important;
+  border-color:var(--v2-line) !important;border-radius:12px !important;
+}
+
+/* ---------- FAQ / 部署卡 ---------- */
+.faq-grid details,.deploy-layout .surface,.differences{
+  background:linear-gradient(155deg,var(--v2-panel),var(--v2-panel2)) !important;
+  border:1px solid var(--v2-line) !important;border-radius:12px !important;
+  transition:border-color .2s;
+}
+.faq-grid details:hover{border-color:rgba(0,229,255,.4)}
+.faq-grid summary{color:var(--v2-ink) !important}
+
+/* ---------- 页脚：品牌收尾 ---------- */
+.club-footer{
+  background:linear-gradient(180deg,#0b0e13,#121821) !important;
+  border-top:1px solid var(--v2-line) !important;
+  position:relative;
+}
+.club-footer::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--v2-pink),var(--v2-cyan));
+}
+/* 页脚文字提亮（原为浅底深字，现深底需浅字） */
+.club-footer .ftr-brand p,.club-footer .ftr-art-label,.club-footer .ftr-note,
+.club-footer .ftr-card-caption,.club-footer p,.club-footer small{color:#aab6c2 !important}
+.club-footer .ftr-brand h2{color:var(--v2-ink) !important}
+
+/* ---------- 响应式微调（保持功能，仅尺寸） ---------- */
+@media(max-width:900px){
+  .hero-editorial{grid-template-columns:1fr !important;gap:26px !important;min-height:0 !important;padding-block:50px 60px !important}
+  .hero-editorial::before{font-size:160px}
+  .hero-composition{height:440px !important}
+  .stats-grid{grid-template-columns:repeat(2,1fr) !important;gap:12px !important}
+  .market-grid.ape-gallery{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:10px !important}
+}
+@media(max-width:560px){
+  .wrapper{width:calc(100% - 32px)}
+  .hero-copy h1{font-size:clamp(40px,12vw,64px) !important;letter-spacing:-2px !important}
+  .hero-composition{height:340px !important}
+  .card-front{top:44px !important}
+  .card-right{top:96px !important}
+  .stats-grid{grid-template-columns:1fr 1fr !important;gap:10px !important}
+  .stats-grid>div{padding:16px !important}
+  .stats-grid strong{font-size:28px !important}
+  .market-grid.ape-gallery{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+  .qb-section{padding-block:54px !important}
+}

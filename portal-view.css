@@ -1,0 +1,144 @@
+/* ============================================================
+   portal-view.css v1 — 首页入口化视图层
+   纯 CSS :target 切换，不改动任何 JS / DOM id / 功能逻辑
+   加载顺序必须在 layout-v2.css 之后
+   ============================================================ */
+
+/* ---- 默认状态：首页可见，5 个子页隐藏 ---- */
+.portal-home { display: block; }
+#launch, #progress, #bridge, #gallery, #guide { display: none; }
+
+/* ---- 命中锚点：显示对应子页 ---- */
+#launch:target, #progress:target, #bridge:target, #gallery:target, #guide:target {
+  display: block;
+}
+
+/* ---- 子页激活时隐藏首页（依赖 :has，不支持时降级为长页全展开） ---- */
+body:has(#launch:target)  .portal-home,
+body:has(#progress:target) .portal-home,
+body:has(#bridge:target)  .portal-home,
+body:has(#gallery:target) .portal-home,
+body:has(#guide:target)   .portal-home { display: none; }
+
+/* ---- 嵌套锚点映射到父子页：保留原链接功能 ---- */
+body:has(#differences:target) #guide,
+body:has(#dex:target)         #launch { display: block; }
+body:has(#differences:target) .portal-home,
+body:has(#dex:target)         .portal-home { display: none; }
+
+/* ---- 旧首屏让位：首页只保留入口卡片 ---- */
+.hero-editorial, .club-ribbon, .stats-grid { display: none !important; }
+
+/* ---- 首页 ---- */
+.portal-home {
+  min-height: 70vh;
+  padding: 56px 0 40px;
+}
+.portal-hero { text-align: center; margin-bottom: 40px; }
+.portal-hero .eyebrow { justify-content: center; }
+.portal-hero h1 {
+  margin: 16px 0 12px;
+  font-size: clamp(38px, 7vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -2px;
+  font-weight: 800;
+  color: #f4f6fb;
+}
+.portal-hero h1 span {
+  background: linear-gradient(92deg, #ff2f78 0%, #ff8a3d 48%, #22d3ee 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.portal-hero p { color: #aeb7c6; font-size: 15px; margin: 0; }
+
+.portal-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.portal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 176px;
+  padding: 22px 24px;
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 16px;
+  background: #161b24;
+  color: #eef1f6;
+  text-align: left;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.portal-card::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(92deg, #ff2f78, #22d3ee);
+  opacity: .55;
+  transition: opacity .18s ease;
+}
+.portal-card:hover, .portal-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(255, 47, 120, .55);
+  box-shadow: 0 14px 36px rgba(255, 47, 120, .18);
+  outline: none;
+}
+.portal-card:hover::before { opacity: 1; }
+.portal-num {
+  position: absolute; top: 18px; right: 20px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  color: #5d6a7d;
+}
+.portal-ico {
+  font-size: 26px; line-height: 1;
+  color: #ff2f78;
+  margin-bottom: 6px;
+}
+.portal-card strong { font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+.portal-card small { font-size: 13px; color: #98a4b5; line-height: 1.5; }
+.portal-go {
+  margin-top: auto; padding-top: 10px;
+  font-size: 13px; font-weight: 600; color: #22d3ee;
+}
+.portal-foot {
+  text-align: center; margin: 34px 0 0;
+  font-size: 12px; color: #6f7b8c;
+}
+
+/* ---- 返回首页 ---- */
+.portal-back {
+  display: inline-flex; align-items: center;
+  margin: 0 0 20px; padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 999px;
+  background: #161b24;
+  color: #cbd3de;
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  transition: border-color .18s ease, color .18s ease;
+}
+.portal-back:hover, .portal-back:focus-visible {
+  border-color: #ff2f78; color: #ff6a9c; outline: none;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 900px) {
+  .portal-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .portal-cards { grid-template-columns: 1fr; }
+  .portal-home { padding: 36px 0 24px; }
+  .portal-hero h1 { font-size: 40px; }
+}
+
+/* ---- 降级：浏览器不支持 :has 时，所有区块照样可见，功能不丢 ---- */
+@supports not selector(body:has(a)) {
+  .portal-home, #launch, #progress, #bridge, #gallery, #guide { display: block !important; }
+  .hero-editorial, .club-ribbon, .stats-grid { display: none !important; }
+}
