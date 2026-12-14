@@ -25,17 +25,20 @@
   if(root.nodeType===3){translateText(root);return;}
   if(root.nodeType!==1&&root.nodeType!==9)return;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode())translateText(node);
-  const elements=root.querySelectorAll?.('[placeholder],[aria-label],[title],[alt]')||[];
+  const elements=root.querySelectorAll?.('[placeholder],[aria-label],[title],[alt],[content]')||[];
   for(const element of elements){let saved=attributes.get(element)||{};
-   for(const key of ['placeholder','aria-label','title','alt']){const current=element.getAttribute(key);if(current===null)continue;let state=saved[key];if(!state||state.rendered!==current)state={source:current};state.rendered=language==='en'?english(state.source):state.source;saved[key]=state;if(current!==state.rendered)element.setAttribute(key,state.rendered);}
+   for(const key of ['placeholder','aria-label','title','alt','content']){const current=element.getAttribute(key);if(current===null)continue;let state=saved[key];if(!state||state.rendered!==current)state={source:current};state.rendered=language==='en'?english(state.source):state.source;saved[key]=state;if(current!==state.rendered)element.setAttribute(key,state.rendered);}
    attributes.set(element,saved);
   }
  }
  const button=document.getElementById('languageToggle');
- function apply(){document.documentElement.lang=language==='en'?'en':'zh-CN';document.title='CRYPTOPUNKS · Pixel Club';scan(document.body);button.textContent=language==='en'?'中文':'EN';button.setAttribute('aria-label',language==='en'?'Switch to Chinese':'切换至英文');}
+ const metaDescription=document.querySelector('meta[name="description"]');
+ const metaOriginal=metaDescription?metaDescription.getAttribute('content'):null;
+ function apply(){document.documentElement.lang=language==='en'?'en':'zh-CN';document.title='CRYPTOPUNKS · Pixel Club';scan(document.body);if(metaDescription&&metaOriginal!==null){const e=english(metaOriginal);const next=language==='en'&&e!==metaOriginal.trim()?e:metaOriginal;if(metaDescription.getAttribute('content')!==next)metaDescription.setAttribute('content',next);}button.textContent=language==='en'?'中文':'EN';button.setAttribute('aria-label',language==='en'?'Switch to Chinese':'切换至英文');}
  button.onclick=()=>{language=language==='en'?'zh':'en';try{localStorage.setItem('qbba-language',language);}catch{}apply();};
  apply();
- const observer=new MutationObserver(records=>{observer.disconnect();for(const r of records){if(r.type==='characterData')scan(r.target);else if(r.type==='childList')r.addedNodes.forEach(scan);else scan(r.target.parentElement||r.target);}observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','alt']});});
- observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','alt']});
+ const observer=new MutationObserver(records=>{observer.disconnect();for(const r of records){if(r.type==='characterData')scan(r.target);else if(r.type==='childList')r.addedNodes.forEach(scan);else scan(r.target.parentElement||r.target);}observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','alt','content']});});
+ observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','alt','content']});
  window.QBBA_I18N={get language(){return language},translate:english};
 })();
+

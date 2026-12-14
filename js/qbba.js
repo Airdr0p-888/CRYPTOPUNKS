@@ -162,13 +162,13 @@ async function wrapRequirements(requireAllowance=false){
  const [pool,state,parInfo,balance,allowance]=await Promise.all([vault.poolOpened(),vault.itemState(id),vault.itemPar(id),token.balanceOf(account),token.allowance(account,vault.target)]);
  const cost=parInfo[0]+parInfo[0]/50n,reasons=[];
  if(!pool)reasons.push('尚未开池');if(Number(state)!==2)reasons.push('#'+id+' 不在金库中，请选择已拆包的卡牌');
- if(balance<cost)reasons.push('余额不足：需要 '+fmt(cost,2)+' QBBA，当前 '+fmt(balance,2)+'，还差 '+fmt(cost-balance,2));
+ if(balance<cost)reasons.push(`余额不足：需要 ${fmt(cost,2)} QBBA，当前 ${fmt(balance,2)}，还差 ${fmt(cost-balance,2)}`);
  if(requireAllowance&&allowance<cost)reasons.push('授权额度不足，请先授权');
- return {id,cost,approved:allowance>=cost,valid:reasons.length===0,reason:reasons.join('；')};
+ return {id,cost,approved:allowance>=cost,valid:reasons.length===0,reason:reasons.join('；'),reasons};
 }
 async function checkWrapOptions(){
  const serial=++wrapCheckSerial;if(!ready||!opened||!account){wrapCheck=null;updateButtons();return}
- try{const result=await wrapRequirements();if(serial!==wrapCheckSerial)return;wrapCheck=result;el('wrapEligibility').textContent=result.valid?(result.approved?'余额与额度足够，可以兑回。':'余额足够，请先授权精确额度。'):result.reason;}
+ try{const result=await wrapRequirements();if(serial!==wrapCheckSerial)return;wrapCheck=result;const en=window.QBBA_I18N&&window.QBBA_I18N.language==='en';const tr=s=>window.QBBA_I18N?window.QBBA_I18N.translate(s):s;el('wrapEligibility').textContent=result.valid?(result.approved?'余额与额度足够，可以兑回。':'余额足够，请先授权精确额度。'):(result.reasons||[result.reason]).map(tr).join(en?'; ':'；');}
  catch(e){if(serial!==wrapCheckSerial)return;wrapCheck=null;el('wrapEligibility').textContent=errorText(e);}
  updateButtons();
 }
